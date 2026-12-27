@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, My Man ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--night:#080d27;--pink:#ffb8d2;--gold:#ffe6a6}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Kanit',sans-serif;background:var(--night);color:#fff;overflow-x:hidden}
+.page{min-height:100svh;display:none;position:relative;overflow:hidden}
+.page.active{display:flex;align-items:center;justify-content:center}
+#intro{background:radial-gradient(ellipse at 50% 40%,#f4e9f4 0%,#dce7f7 52%,#b9c9e5 100%);padding:24px 18px;color:#44304e}
+#intro.active{display:flex;align-items:center;justify-content:center}
+.gift-stage{position:relative;z-index:2;width:min(440px,100%);min-height:80svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.gift-tap{position:relative;border:0;background:transparent;padding:28px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.gift-art{position:relative;width:190px;height:166px;margin:20px auto;transform:scale(1.35);filter:drop-shadow(0 16px 18px #775b7a55)}
+.gift-box{left:20px;width:150px;height:94px;bottom:0}.gift-lid{left:12px;top:45px;width:166px;height:25px;transition:transform .55s ease}
+.gift-ribbon{left:89px;top:46px;width:20px;height:94px}.gift-bow:before,.gift-bow:after{top:27px;width:42px;height:30px;border-width:9px}.gift-bow:before{left:55px}.gift-bow:after{left:91px}
+.gift-tap.opened .gift-lid{transform:translateY(-55px) rotate(-12deg)}
+.tap-count{font-size:14px;color:#806b8b;letter-spacing:1px;margin-top:8px}.tap-dots{display:flex;gap:10px;margin-top:15px}.tap-dots i{width:9px;height:9px;border-radius:50%;background:#fff9;border:1px solid #a98cae;transition:.2s}.tap-dots i.done{background:#9d6a9c;transform:scale(1.2)}
+#openingSky{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;opacity:0;display:none;transition:opacity 2.6s ease}#openingSky.show{display:block;opacity:1}#openingSky.fade{opacity:0}
+.glow{position:absolute;width:360px;height:360px;border-radius:50%;background:#fff;filter:blur(100px);opacity:.55;top:-130px;right:-100px}
+.panel{position:relative;z-index:2;width:min(560px,100%);padding:30px;border:1px solid #ffffffa8;border-radius:30px;background:#ffffff55;backdrop-filter:blur(16px);box-shadow:0 24px 80px #5a52752b;text-align:center}
+.gift-art{position:relative;width:112px;height:90px;margin:6px auto 20px;animation:giftFloat 3s ease-in-out infinite;filter:drop-shadow(0 12px 10px #775b7a35)}
+.gift-box{position:absolute;left:12px;bottom:0;width:88px;height:59px;border-radius:7px;background:linear-gradient(135deg,#f4d7dd,#c68ca9);border:2px solid #fff8}
+.gift-lid{position:absolute;left:6px;top:19px;width:100px;height:19px;border-radius:6px;background:linear-gradient(135deg,#f8e8df,#d8a7bb);border:2px solid #fff9}
+.gift-ribbon{position:absolute;left:49px;top:20px;width:14px;height:58px;background:#9d6a9c;border-radius:4px}
+.gift-bow:before,.gift-bow:after{content:"";position:absolute;top:2px;width:29px;height:20px;border:7px solid #9d6a9c;border-radius:80% 80% 15% 80%}
+.gift-bow:before{left:28px;transform:rotate(25deg)}.gift-bow:after{left:54px;transform:scaleX(-1) rotate(25deg)}
+@keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.eyebrow{letter-spacing:4px;color:var(--gold);font-size:12px}
+h1{font-size:clamp(28px,7vw,46px);margin:8px 0 12px;line-height:1.25}
+.sub{color:#e3e6ff;font-weight:300;line-height:1.8}
+.photo-frame{width:min(290px,85%);height:310px;margin:22px auto 18px;border:2px solid #ffffff70;border-radius:20px;overflow:hidden;background:#ffffff12;display:flex;align-items:center;justify-content:center;color:#d8dcf8}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:none}
+input[type=file]{display:none}
+.upload{display:inline-block;border:1px dashed #ffffff80;padding:8px 16px;border-radius:30px;font-size:13px;color:#f6ddeb;cursor:pointer}
+.note{width:100%;min-height:90px;margin:16px 0 20px;padding:13px 15px;border:1px solid #ffffff30;border-radius:15px;background:#080d273d;color:white;font:300 15px 'Kanit';resize:vertical}
+.note::placeholder{color:#c4c9e6}
+.btn{border:0;border-radius:999px;padding:13px 28px;background:linear-gradient(100deg,#ff9fc8,#ffe2a1);color:#31172d;font:600 16px 'Kanit';cursor:pointer;box-shadow:0 8px 30px #ffacd544;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #ffacd577}
+#celebrate{background:radial-gradient(ellipse at 50% 45%,#202d63 0%,#0b1232 55%,#05091d 100%);padding:30px 18px}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stars-bg{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 70% 30%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 85% 75%,#ffe6a6 50%,transparent 60%),radial-gradient(1px 1px at 35% 80%,#fff 50%,transparent 60%);background-size:240px 220px;opacity:.7}
+.cele-content{z-index:2;position:relative;text-align:center;width:min(900px,100%);padding:25px 10px}
+.kicker{font-size:14px;letter-spacing:5px;color:#ffdba2}
+.hero{font-family:'Playfair Display','Kanit',serif;font-size:clamp(35px,9vw,78px);line-height:1.12;margin:12px 0;color:#fff2c8;text-shadow:0 0 18px #ffb8d2,0 0 45px #ff83bd88}
+.hero span{display:block;font-family:'Kanit';font-size:.55em;color:#ffd2e5;margin-top:8px}
+.hint{font-size:14px;color:#d7dcff;font-weight:300}
+.star-field{position:relative;height:310px;max-width:720px;margin:10px auto 0}
+.wish-star{position:absolute;border:0;background:transparent;color:#ffe9a6;cursor:pointer;font-size:clamp(28px,5vw,43px);filter:drop-shadow(0 0 9px #ffdf8b);animation:twinkle 2s ease-in-out infinite alternate;transition:transform .2s}
+.wish-star:hover{transform:scale(1.4) rotate(15deg)}
+.wish-star small{display:block;font:300 10px 'Kanit';color:#fff;white-space:nowrap;margin-top:2px}
+@keyframes twinkle{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}
+.modal{position:fixed;inset:0;background:#030616c9;backdrop-filter:blur(8px);z-index:10;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.message-card{width:min(440px,100%);padding:30px 25px;border-radius:24px;text-align:center;background:linear-gradient(145deg,#303c76,#171e49);border:1px solid #ffffff55;box-shadow:0 20px 70px #0008;animation:pop .35s ease}
+.message-card .big-star{font-size:40px;color:#ffe6a6}
+.message-card h2{color:#ffe6b0;margin:5px 0 12px}
+.message-card p{white-space:pre-wrap;line-height:1.9;color:#f2efff;font-weight:300}
+.close{margin-top:12px;background:#ffffff1c;border:1px solid #ffffff50;color:#fff;padding:9px 22px;border-radius:30px;font:14px 'Kanit';cursor:pointer}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
+.footer{font-size:12px;color:#aeb8e8;margin-top:12px}
+@media(max-width:500px){.panel{padding:23px 18px}.photo-frame{height:270px}.star-field{height:280px}}
+</style>
+</head>
+<body>
+<section id="intro" class="page active">
+ <div class="glow"></div><main class="gift-stage">
+  <div class="eyebrow" style="color:#9b7297;letter-spacing:3px">A LITTLE GIFT FOR YOU ♡</div>
+  <h1 style="color:#59415f;margin:12px 0 8px">For My Love</h1>
+  <p class="sub" style="color:#786783;margin:0">ของขวัญชิ้นนี้มีไว้ให้เธอคนเดียว</p>
+  <button class="gift-tap" id="giftTap" aria-label="แตะกล่องของขวัญเพื่อเปิด"><div class="gift-art" aria-hidden="true"><div class="gift-box"></div><div class="gift-lid"></div><div class="gift-ribbon"></div><div class="gift-bow"></div></div></button>
+  <div class="tap-count" id="tapCount">แตะที่กล่องของขวัญ 5 ครั้ง ♡</div><div class="tap-dots" id="tapDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+ </main></section>
+<canvas id="openingSky"></canvas>
+
+<section id="celebrate" class="page">
+ <canvas id="sky"></canvas><div class="stars-bg"></div>
+ <main class="cele-content">
+  <div class="kicker">TO MY FAVORITE PERSON</div>
+  <h1 class="hero">Happy new year<br>naaa My Man<span>♡</span></h1>
+  <p class="hint">แตะดวงดาวแต่ละดวง เพื่ออ่านข้อความที่เค้าอยากบอกนะ</p>
+  <div class="star-field" id="starField"></div>
+  <div class="footer">made with love, just for you ♡</div>
+ </main>
+</section>
+
+<div class="modal" id="wishModal" role="dialog" aria-modal="true">
+ <div class="message-card">
+  <div class="big-star">✦</div><h2 id="wishTitle">ถึงเธอ</h2>
+  <p id="wishMessage"></p>
+  <button class="close" id="closeModal">เก็บคำอวยพรไว้ในใจ ♡</button>
+ </div>
+</div>
+<script>
+// แก้ข้อความใน wishes ได้ตามต้องการ และเพิ่ม/ลบคำอวยพรได้ตามใจเลย
+const wishes = [
+ {title:"ขอบคุณนะ", message:"ขอบคุณที่อยู่ข้าง ๆ กัน เป็นทั้งรอยยิ้มและความสบายใจให้เค้าเสมอ"},
+ {title:"ขอให้ปีนี้ใจดีกับเธอ", message:"ขอให้เธอมีความสุข สุขภาพแข็งแรง เจอแต่เรื่องดี ๆ และผ่านทุกเรื่องไปได้อย่างเก่งเลยนะ"},
+ {title:"ความฝันของเธอ", message:"ขอให้ทุกความตั้งใจค่อย ๆ กลายเป็นจริง เค้าจะคอยเป็นกำลังใจให้เธอเสมอ"},
+ {title:"อย่าลืมดูแลตัวเอง", message:"เหนื่อยก็พักได้ ไม่ต้องเก่งตลอดเวลาก็ได้นะ อยากให้เธอใจดีกับตัวเองเยอะ ๆ"},
+ {title:"คำสัญญาเล็ก ๆ", message:"ปีใหม่นี้และปีต่อ ๆ ไป ขอให้เราได้สร้างความทรงจำดี ๆ ด้วยกันอีกเยอะเลย"},
+ {title:"สุดท้ายแล้ว...", message:"รักเธอนะ My Man ขอให้เราเป็นความสุขของกันและกันไปนาน ๆ เลย <3"}
+];
+// แตะกล่องของขวัญ 5 ครั้งเพื่อเปิดกล่อง
+let giftTaps=0,openingStarted=false;
+const giftTap=document.getElementById('giftTap'),tapCount=document.getElementById('tapCount');
+const tapDots=[...document.querySelectorAll('#tapDots i')];
+giftTap.addEventListener('click',()=>{
+ if(openingStarted)return;giftTaps++;
+ tapDots.forEach((dot,i)=>dot.classList.toggle('done',i<giftTaps));
+ giftTap.animate([{transform:'scale(1)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],{duration:260});
+ tapCount.textContent=giftTaps<5?`อีก ${5-giftTaps} ครั้ง กล่องก็จะเปิดแล้ว ♡`:'กำลังเปิดของขวัญให้เธอ... ♡';
+ if(giftTaps===5){openingStarted=true;giftTap.classList.add('opened');setTimeout(playOpeningTransition,650)}
+});
+function playOpeningTransition(){buildStars();document.getElementById('celebrate').classList.add('active');startOpeningFireworks()}
+function startOpeningFireworks(){
+ const canvas=document.getElementById('openingSky'),ctx=canvas.getContext('2d');let w=0,h=0,particles=[],rockets=[],running=true;
+ function resize(){const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+ resize();addEventListener('resize',resize);canvas.classList.add('show');
+ function burst(x,y){const hue=Math.random()*360;for(let i=0;i<105;i++){const a=Math.PI*2*i/105+Math.random()*.12,sp=1.5+Math.random()*6.2;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,hue,size:1+Math.random()*2.8})}}
+ function launch(){rockets.push({x:Math.random()*w,y:h+10,target:Math.random()*h*.72+h*.08,vy:-(7+Math.random()*5),hue:Math.random()*360})}
+ let last=0,frames=0;
+ function frame(t){if(!running)return;frames++;ctx.fillStyle='rgba(5,7,25,.24)';ctx.fillRect(0,0,w,h);if(t-last>105){for(let j=0;j<3;j++)launch();last=t}
+  for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y+=r.vy;ctx.fillStyle=`hsl(${r.hue},100%,80%)`;ctx.fillRect(r.x,r.y,3,13);if(r.y<r.target){burst(r.x,r.y);rockets.splice(i,1)}}
+  for(let i=particles.length-1;i>=0;i--){const q=particles[i];q.x+=q.vx;q.y+=q.vy;q.vy+=.045;q.vx*=.99;q.life-=.009;ctx.globalAlpha=Math.max(0,q.life);ctx.fillStyle=`hsl(${q.hue},100%,${65+q.life*25}%)`;ctx.beginPath();ctx.arc(q.x,q.y,q.size,0,Math.PI*2);ctx.fill();if(q.life<=0)particles.splice(i,1)}ctx.globalAlpha=1;
+  if(frames<220)requestAnimationFrame(frame);else setTimeout(()=>{canvas.classList.add('fade');setTimeout(()=>{running=false;canvas.classList.remove('show','fade');ctx.clearRect(0,0,w,h)},2700)},500)
+ }
+ for(let i=0;i<22;i++)setTimeout(()=>burst(Math.random()*w,Math.random()*h*.85),i*55);requestAnimationFrame(frame);
+}
+function buildStars(){
+ const field=document.getElementById('starField'); field.innerHTML='';
+ const positions=[[12,12],[43,4],[76,13],[25,43],[61,38],[88,47],[8,72],[43,72],[74,78]];
+ wishes.forEach((wish,i)=>{
+  const [x,y]=positions[i%positions.length];
+  const b=document.createElement('button'); b.className='wish-star'; b.style.left=x+'%'; b.style.top=y+'%';
+  b.style.animationDelay=(i*.23)+'s'; b.innerHTML='✦<small>แตะอ่าน</small>';
+  b.setAttribute('aria-label','เปิดคำอวยพร '+(i+1));
+  b.addEventListener('click',()=>{
+   document.getElementById('wishTitle').textContent=wish.title;
+   document.getElementById('wishMessage').textContent=wish.message;
+   document.getElementById('wishModal').classList.add('show');
+  }); field.appendChild(b);
+ });
+}
+const modal=document.getElementById('wishModal');
+document.getElementById('closeModal').onclick=()=>modal.classList.remove('show');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+
+// เอฟเฟกต์พลุบน Canvas
+function startFireworks(){
+ const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
+ let w,h,particles=[],rockets=[];
+ function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=innerWidth;h=innerHeight}
+ resize();addEventListener('resize',resize);
+ function burst(x,y){
+  const hue=Math.random()*360;
+  for(let i=0;i<75;i++){const a=Math.PI*2*i/75+Math.random()*.08,s=1.2+Math.random()*4.2;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,hue, size:1+Math.random()*2})}
+ }
+ function launch(){rockets.push({x:Math.random()*w,y:h+5,target:80+Math.random()*h*.48,vy:-(5+Math.random()*3),hue:Math.random()*360})}
+ let last=0;
+ function frame(t){
+  ctx.fillStyle='rgba(5,9,29,.2)';ctx.fillRect(0,0,w,h);
+  if(t-last>650){launch();last=t}
+  rockets.forEach((r,i)=>{r.y+=r.vy;ctx.fillStyle=`hsl(${r.hue},100%,75%)`;ctx.fillRect(r.x,r.y,3,8);if(r.y<r.target){burst(r.x,r.y);rockets.splice(i,1)}});
+  particles.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life-=.012;ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=`hsl(${p.hue},100%,${65+p.life*25}%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)});
+  ctx.globalAlpha=1;requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
