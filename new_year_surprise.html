@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, My Man ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--night:#080d27;--pink:#ffb8d2;--gold:#ffe6a6}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Kanit',sans-serif;background:var(--night);color:#fff;overflow-x:hidden}
+.page{min-height:100svh;display:none;position:relative;overflow:hidden}
+.page.active{display:flex;align-items:center;justify-content:center}
+#intro{background:radial-gradient(ellipse at 50% 0%,#39457d 0%,#141b43 48%,#070b20 100%);padding:30px 18px}
+.glow{position:absolute;width:320px;height:320px;border-radius:50%;background:#f5a6d0;filter:blur(100px);opacity:.18;top:-120px;right:-100px}
+.panel{position:relative;z-index:2;width:min(560px,100%);padding:28px;border:1px solid #ffffff35;border-radius:28px;background:#ffffff12;backdrop-filter:blur(12px);box-shadow:0 20px 70px #0005;text-align:center}
+.eyebrow{letter-spacing:4px;color:var(--gold);font-size:12px}
+h1{font-size:clamp(28px,7vw,46px);margin:8px 0 12px;line-height:1.25}
+.sub{color:#e3e6ff;font-weight:300;line-height:1.8}
+.photo-frame{width:min(290px,85%);height:310px;margin:22px auto 18px;border:2px solid #ffffff70;border-radius:20px;overflow:hidden;background:#ffffff12;display:flex;align-items:center;justify-content:center;color:#d8dcf8}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:none}
+input[type=file]{display:none}
+.upload{display:inline-block;border:1px dashed #ffffff80;padding:8px 16px;border-radius:30px;font-size:13px;color:#f6ddeb;cursor:pointer}
+.note{width:100%;min-height:90px;margin:16px 0 20px;padding:13px 15px;border:1px solid #ffffff30;border-radius:15px;background:#080d273d;color:white;font:300 15px 'Kanit';resize:vertical}
+.note::placeholder{color:#c4c9e6}
+.btn{border:0;border-radius:999px;padding:13px 28px;background:linear-gradient(100deg,#ff9fc8,#ffe2a1);color:#31172d;font:600 16px 'Kanit';cursor:pointer;box-shadow:0 8px 30px #ffacd544;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #ffacd577}
+#celebrate{background:radial-gradient(ellipse at 50% 45%,#202d63 0%,#0b1232 55%,#05091d 100%);padding:30px 18px}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stars-bg{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 70% 30%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 85% 75%,#ffe6a6 50%,transparent 60%),radial-gradient(1px 1px at 35% 80%,#fff 50%,transparent 60%);background-size:240px 220px;opacity:.7}
+.cele-content{z-index:2;position:relative;text-align:center;width:min(900px,100%);padding:25px 10px}
+.kicker{font-size:14px;letter-spacing:5px;color:#ffdba2}
+.hero{font-family:'Playfair Display','Kanit',serif;font-size:clamp(35px,9vw,78px);line-height:1.12;margin:12px 0;color:#fff2c8;text-shadow:0 0 18px #ffb8d2,0 0 45px #ff83bd88}
+.hero span{display:block;font-family:'Kanit';font-size:.55em;color:#ffd2e5;margin-top:8px}
+.hint{font-size:14px;color:#d7dcff;font-weight:300}
+.star-field{position:relative;height:310px;max-width:720px;margin:10px auto 0}
+.wish-star{position:absolute;border:0;background:transparent;color:#ffe9a6;cursor:pointer;font-size:clamp(28px,5vw,43px);filter:drop-shadow(0 0 9px #ffdf8b);animation:twinkle 2s ease-in-out infinite alternate;transition:transform .2s}
+.wish-star:hover{transform:scale(1.4) rotate(15deg)}
+.wish-star small{display:block;font:300 10px 'Kanit';color:#fff;white-space:nowrap;margin-top:2px}
+@keyframes twinkle{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}
+.modal{position:fixed;inset:0;background:#030616c9;backdrop-filter:blur(8px);z-index:10;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.message-card{width:min(440px,100%);padding:30px 25px;border-radius:24px;text-align:center;background:linear-gradient(145deg,#303c76,#171e49);border:1px solid #ffffff55;box-shadow:0 20px 70px #0008;animation:pop .35s ease}
+.message-card .big-star{font-size:40px;color:#ffe6a6}
+.message-card h2{color:#ffe6b0;margin:5px 0 12px}
+.message-card p{white-space:pre-wrap;line-height:1.9;color:#f2efff;font-weight:300}
+.close{margin-top:12px;background:#ffffff1c;border:1px solid #ffffff50;color:#fff;padding:9px 22px;border-radius:30px;font:14px 'Kanit';cursor:pointer}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
+.footer{font-size:12px;color:#aeb8e8;margin-top:12px}
+@media(max-width:500px){.panel{padding:23px 18px}.photo-frame{height:270px}.star-field{height:280px}}
+</style>
+</head>
+<body>
+<section id="intro" class="page active">
+ <div class="glow"></div>
+ <main class="panel">
+  <div class="eyebrow">A LITTLE SURPRISE FOR YOU ♡</div>
+  <h1>ถึงคนพิเศษของเค้า</h1>
+  <p class="sub">มีอะไรเล็ก ๆ อยากให้เธอเปิดดู<br>พร้อมจะรับเซอร์ไพรส์หรือยัง?</p>
+  <div class="photo-frame" id="photoFrame">
+   <span id="photoHint">♡ รูปของเราสองคน ♡</span>
+   <img id="preview" alt="รูปความทรงจำของเรา">
+  </div>
+  <label class="upload" for="photoInput">＋ เลือกรูปภาพ</label>
+  <input id="photoInput" type="file" accept="image/*">
+  <textarea class="note" id="introText" placeholder="เขียนข้อความสั้น ๆ ต้อนรับเขาตรงนี้...">ขอบคุณที่เข้ามาเป็นรอยยิ้มในทุก ๆ วันนะ</textarea>
+  <button class="btn" id="startBtn">เปิดเซอร์ไพรส์เลย ♡</button>
+ </main>
+</section>
+
+<section id="celebrate" class="page">
+ <canvas id="sky"></canvas><div class="stars-bg"></div>
+ <main class="cele-content">
+  <div class="kicker">TO MY FAVORITE PERSON</div>
+  <h1 class="hero">Happy new year<br>naaa My Man<span>♡</span></h1>
+  <p class="hint">แตะดวงดาวแต่ละดวง เพื่ออ่านข้อความที่เค้าอยากบอกนะ</p>
+  <div class="star-field" id="starField"></div>
+  <div class="footer">made with love, just for you ♡</div>
+ </main>
+</section>
+
+<div class="modal" id="wishModal" role="dialog" aria-modal="true">
+ <div class="message-card">
+  <div class="big-star">✦</div><h2 id="wishTitle">ถึงเธอ</h2>
+  <p id="wishMessage"></p>
+  <button class="close" id="closeModal">เก็บคำอวยพรไว้ในใจ ♡</button>
+ </div>
+</div>
+<script>
+// แก้ข้อความใน wishes ได้ตามต้องการ และเพิ่ม/ลบคำอวยพรได้ตามใจเลย
+const wishes = [
+ {title:"ขอบคุณนะ", message:"ขอบคุณที่อยู่ข้าง ๆ กัน เป็นทั้งรอยยิ้มและความสบายใจให้เค้าเสมอ"},
+ {title:"ขอให้ปีนี้ใจดีกับเธอ", message:"ขอให้เธอมีความสุข สุขภาพแข็งแรง เจอแต่เรื่องดี ๆ และผ่านทุกเรื่องไปได้อย่างเก่งเลยนะ"},
+ {title:"ความฝันของเธอ", message:"ขอให้ทุกความตั้งใจค่อย ๆ กลายเป็นจริง เค้าจะคอยเป็นกำลังใจให้เธอเสมอ"},
+ {title:"อย่าลืมดูแลตัวเอง", message:"เหนื่อยก็พักได้ ไม่ต้องเก่งตลอดเวลาก็ได้นะ อยากให้เธอใจดีกับตัวเองเยอะ ๆ"},
+ {title:"คำสัญญาเล็ก ๆ", message:"ปีใหม่นี้และปีต่อ ๆ ไป ขอให้เราได้สร้างความทรงจำดี ๆ ด้วยกันอีกเยอะเลย"},
+ {title:"สุดท้ายแล้ว...", message:"รักเธอนะ My Man ขอให้เราเป็นความสุขของกันและกันไปนาน ๆ เลย <3"}
+];
+const photoInput=document.getElementById('photoInput');
+photoInput.addEventListener('change',e=>{
+ const file=e.target.files[0]; if(!file)return;
+ const img=document.getElementById('preview'); img.src=URL.createObjectURL(file); img.style.display='block';
+ document.getElementById('photoHint').style.display='none';
+});
+document.getElementById('startBtn').addEventListener('click',()=>{
+ document.getElementById('intro').classList.remove('active');
+ document.getElementById('celebrate').classList.add('active');
+ buildStars(); startFireworks();
+});
+function buildStars(){
+ const field=document.getElementById('starField'); field.innerHTML='';
+ const positions=[[12,12],[43,4],[76,13],[25,43],[61,38],[88,47],[8,72],[43,72],[74,78]];
+ wishes.forEach((wish,i)=>{
+  const [x,y]=positions[i%positions.length];
+  const b=document.createElement('button'); b.className='wish-star'; b.style.left=x+'%'; b.style.top=y+'%';
+  b.style.animationDelay=(i*.23)+'s'; b.innerHTML='✦<small>แตะอ่าน</small>';
+  b.setAttribute('aria-label','เปิดคำอวยพร '+(i+1));
+  b.addEventListener('click',()=>{
+   document.getElementById('wishTitle').textContent=wish.title;
+   document.getElementById('wishMessage').textContent=wish.message;
+   document.getElementById('wishModal').classList.add('show');
+  }); field.appendChild(b);
+ });
+}
+const modal=document.getElementById('wishModal');
+document.getElementById('closeModal').onclick=()=>modal.classList.remove('show');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+
+// เอฟเฟกต์พลุบน Canvas
+function startFireworks(){
+ const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
+ let w,h,particles=[],rockets=[];
+ function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=innerWidth;h=innerHeight}
+ resize();addEventListener('resize',resize);
+ function burst(x,y){
+  const hue=Math.random()*360;
+  for(let i=0;i<75;i++){const a=Math.PI*2*i/75+Math.random()*.08,s=1.2+Math.random()*4.2;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,hue, size:1+Math.random()*2})}
+ }
+ function launch(){rockets.push({x:Math.random()*w,y:h+5,target:80+Math.random()*h*.48,vy:-(5+Math.random()*3),hue:Math.random()*360})}
+ let last=0;
+ function frame(t){
+  ctx.fillStyle='rgba(5,9,29,.2)';ctx.fillRect(0,0,w,h);
+  if(t-last>650){launch();last=t}
+  rockets.forEach((r,i)=>{r.y+=r.vy;ctx.fillStyle=`hsl(${r.hue},100%,75%)`;ctx.fillRect(r.x,r.y,3,8);if(r.y<r.target){burst(r.x,r.y);rockets.splice(i,1)}});
+  particles.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life-=.012;ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=`hsl(${p.hue},100%,${65+p.life*25}%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)});
+  ctx.globalAlpha=1;requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
